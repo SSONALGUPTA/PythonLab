@@ -1,0 +1,60 @@
+# import tkinter as tk
+# r=tk.Tk()
+# r.title("Counting seeds")
+# button = tk.Button(r,text='submit',width=45,command =r.destroy)
+# button.pack()
+
+# from tkinter import  *
+# master = Tk()
+# Label(master,text='First Name').grid(row=0)
+# Label(master,text='Middle Name').grid(row=1)
+# Label(master,text='Last Name').grid(row=2)
+# e1= Entry(master)
+# e2=Entry(master)
+# e3=Entry(master)
+# 
+# e1.grid(row=0,column=1)
+# e2.grid(row=1,column=1)
+# e3.grid(row=2,column=1)
+# 
+# mainloop()
+
+# Calculator
+from tkinter import *
+def addNumbers():
+    res=int(e1.get())+int(e2.get())
+    myText.set(res)
+    
+def subNumbers():
+    res=int(e1.get())-int(e2.get())
+    myText.set(res)
+    
+def multiplyNum():
+    res=int(e1.get())*int(e2.get())
+    myText.set(res)
+    
+def divideNum():
+    res=int(e1.get())/int(e2.get())
+    myText.set(res)    
+master=Tk()
+myText=StringVar()
+Label(master,text="1st Number:").grid(row=0,sticky=W)
+Label(master,text="2nd Number:").grid(row=1,sticky=W)
+Label(master,text="Result").grid(row=3,sticky=W)
+
+result = Label(master,text="",textvariable=myText)
+result.grid(row=3,column=1,sticky=W)
+
+e1=Entry(master)
+e2=Entry(master)
+
+e1.grid(row=0,column=1)
+e2.grid(row=1,column=1)
+
+Button(master,text="Add",command=addNumbers).grid(row=0,column=2)
+Button(master,text="Subtract",command=subNumbers).grid(row=0,column=3)
+Button(master,text="Multiply",command=multiplyNum).grid(row=1,column=2)
+Button(master,text="Divide",command=divideNum).grid(row=1,column=3)
+
+
+mainloop()
